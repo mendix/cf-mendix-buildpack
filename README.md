@@ -197,7 +197,7 @@ For PostgreSQL, the buildpack supports setting additional parameters in the conn
 cf set-env <YOUR_APP> DATABASE_CONNECTION_PARAMS '{"tcpKeepAlive": "true", "connectionTimeout": 30, "loginTimeout": 15}'
 ```
 
-*:warning: If you set `DATABASE_URL` as JDBC connection string (prefixed with `jdbc:` and including parameters, `DATABASE_CONNECTION_PARAMS` is not required.*
+*:warning: If you set `DATABASE_URL` as JDBC connection string (prefixed with `jdbc:` and including parameters), `DATABASE_CONNECTION_PARAMS` is not required.*
 
 To allow connection to an AWS RDS database the buildpack selects the regional CA certificate stored in [`rds-certificates`](etc/rds-certificates). If the region's certificate doesn't exist, the buildpack will fail with an error `Could not find database CA certificate in map`.
 
@@ -207,7 +207,7 @@ To allow connection to an AWS RDS database the buildpack selects the regional CA
 
  Cloud Foundry database services are detected from Cloud Foundry service bindings ([VCAP](https://docs.cloudfoundry.org/devguide/deploy-apps/environment-variable.html#VCAP-SERVICES)) and translated into Mendix Runtime configuration. In case no database service is bound, the fallback is the environment variable `DATABASE_URL`.
 
-All database configuration code can be found in [`database.py`](buildpack/core/database.py). Service bindings have preference over `DATABASE_URL`. Service bindings are recognized on the identifier and/or tags.
+All database configuration code can be found in [`database.py`](buildpack/infrastructure/database.py). Service bindings have preference over `DATABASE_URL`. Service bindings are recognized on the identifier and/or tags.
 
 ##### PostgreSQL using RDS Service Broker
 
@@ -249,7 +249,7 @@ Selection based on name `hana` and tags `["hana", "database", "relational"]`.
    {
     "binding_name": null,
     "credentials": {
-     "certificate": "-----BEGIN CERTIFICATE-----\n<<certficate>>\n-----END CERTIFICATE-----\n",
+     "certificate": "-----BEGIN CERTIFICATE-----\n<<certificate>>\n-----END CERTIFICATE-----\n",
      "driver": "com.sap.db.jdbc.Driver",
      "host": "hostname",
      "password": "password",
@@ -292,13 +292,13 @@ All of these can be configured manually via [Custom Runtime Settings](#custom-ru
 
 #### Swift (Bluemix Object Storage) Settings
 
-When deploying to Bluemix, you can create an [Object Storage service](https://console.ng.bluemix.net/catalog/services/object-storage) and attach it to your app. No further configuration in necessary, you just need to restart your app.
+When deploying to Bluemix, you can create an [Object Storage service](https://console.ng.bluemix.net/catalog/services/object-storage) and attach it to your app. No further configuration is necessary, you just need to restart your app.
 
 The buildpack will set up the [custom runtime settings for the Object Storage service](https://docs.mendix.com/refguide/custom-settings/#8-ibm-cloud-bluemix-object-storage-settings) based on the service binding. By default, a storage container will be created for you called `mendix` . If you want to use a different container name (for example if you are sharing the Object Storage service between multiple apps), you can configure the container name with the environment variable `SWIFT_CONTAINER_NAME` .
 
 #### Azure Storage Service Settings
 
-When deploying Mendix to Cloud Foundry on Azure with the Azure Service Broker, you can create an Azure Storage Service instance and attach it to your app. No further configuration in necessary, you just need to restart your app.
+When deploying Mendix to Cloud Foundry on Azure with the Azure Service Broker, you can create an Azure Storage Service instance and attach it to your app. No further configuration is necessary, you just need to restart your app.
 
 The buildpack will set up the [custom runtime settings for the Azure Storage Service](https://docs.mendix.com/refguide/custom-settings/#azure-blob) based on the service binding. By default, a storage container will be created for you called `mendix` . If you want to use a different container name (for example if you are sharing the Azure Storage service between multiple apps), you can configure the container name with the environment variable `AZURE_CONTAINER_NAME` .
 
@@ -489,7 +489,7 @@ cf set-env <YOUR_APP> JVM_GARBAGE_COLLECTOR Serial
 
 ### Java Virtual Machine (JVM) Settings
 
-You can configure the Java properties by providing the `JAVA_OPTS` enviroment variable to the application.
+You can configure the Java properties by providing the `JAVA_OPTS` environment variable to the application.
 
 Configure the `JAVA_OPTS` environment variable by using the `cf set-env` command.
 
@@ -509,7 +509,7 @@ To re-enable TLSv1.0 and TLSv1.1 for outgoing connections, set the `ENABLE_OUTGO
 
 To import Certificate Authorities (CAs) into the Java trust store, use the `CERTIFICATE_AUTHORITIES` environment variable.
 
-The contents of this variable should be a concatenated string containing a the additional CAs in [PEM format](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) that are trusted.
+The contents of this variable should be a concatenated string containing the additional CAs in [PEM format](https://en.wikipedia.org/wiki/Privacy-Enhanced_Mail) that are trusted.
 
 Example:
 
@@ -526,7 +526,7 @@ Note that if a certificate is signed by an intermediary, the complete certificat
 
 ## Built-In Proxy Configuration
 
-The buildpack includes an `nginx` proxy which can add custom HTTP headers. It also allows to set access restrictions.
+The buildpack includes an `nginx` proxy which can add custom HTTP headers. It also allows setting access restrictions.
 
 ### HTTP Headers
 
@@ -546,7 +546,7 @@ cf set-env <YOUR_APP> HTTP_RESPONSE_HEADERS '{"Referrer-Policy": "no-referrer-wh
 
 #### Enabling SameSite / Secure Cookie Header Injection for Mendix Runtime < 8.12
 
-Google Chrome will - at a certain moment - [enforce cookie security](https://www.chromium.org/updates/same-site) by requiring the `SameSite` and `Secure` atrributes for all cookies. Mendix runtime versions < 8.12 do not include these properties in cookies.
+Google Chrome will - at a certain moment - [enforce cookie security](https://www.chromium.org/updates/same-site) by requiring the `SameSite` and `Secure` attributes for all cookies. Mendix runtime versions < 8.12 do not include these properties in cookies.
 
 The buildpack can inject these two properties into all cookies for affected runtime versions.
 
@@ -763,7 +763,7 @@ To activate the Machine Agent provide following environment variable:
 After the variable is set up the application should be restarted.
 If the Machine Agent has not been installed it is necessary to redeploy the app.
 
-Please note, that this variable is custom feature flag for the buildpack. It cannot be found in AppDynamics documentation.
+Please note, that this variable is a custom feature flag for the buildpack. It cannot be found in AppDynamics documentation.
 From the perspective of AppDynamics the Mendix App metrics are considered as a 'Custom Metrics'. So to observe these metrics you should open `Metric Browser` and navigate to:
 
 `Application Infrastructure Performance -> <tier_name> -> Custom Metrics -> Mx Runtime Statistics`.
@@ -780,7 +780,7 @@ To enable Datadog, configure the following environment variables:
 
 | Environment Variable | Description                                                                                                                                                                     |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DD_API_KEY`         | The Datadog API key. Can can be configured in the `Integrations -> API` screen of the user interface for your Datadog organization.                                             |
+| `DD_API_KEY`         | The Datadog API key. Can be configured in the `Integrations -> API` screen of the user interface for your Datadog organization.                                                 |
 | `DD_LOG_LEVEL`       | Ensures that log messages are sent to Datadog. A safe level would be `INFO` , but it can be later adjusted to different levels: `CRITICAL` , `ERROR` , `WARNING` , or `DEBUG` . |
 
 If you're using a Datadog EU organization, you should also set the `DD_SITE` environment variable accordingly.
@@ -814,7 +814,7 @@ Additionally, we configure the following Datadog environment variables for you:
 | ---------------------- | ---------------------------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `DD_HOSTNAME`          | `<app>-<env>.mendixcloud.com<-instance>` | No                 | Human-readable host name for your application                                                                                                                                                                      |
 | `DD_ENV`               | `<env>`                                  | Yes                | Reserved tag. Set to the value of the `env` tag. Defaults to `none` .                                                                                                                                              |
-| `DD_SERVICE`           | `<app>`                                  | Yes                | Reserved tag. Set as as described before. Is only set when `DD_TRACE_ENABLED` is set to `true` .                                                                                                                   |
+| `DD_SERVICE`           | `<app>`                                  | Yes                | Reserved tag. Set as described before. Is only set when `DD_TRACE_ENABLED` is set to `true` .                                                                                                                      |
 | `DD_VERSION`           | `<model_version>`                        | Yes                | Reserved tag. Set to the value of the `version` tag. Defaults to the Mendix model version of the application.                                                                                                      |
 | `DD_TAGS`              | `tag1:value1,...:...`                    | Yes                | Global tags for Datadog Agent(s). Derived from the runtime settings in Mendix Public Cloud or the `TAGS` environment variable.                                                                                     |
 | `DD_TRACE_ENABLED`     | `false`                                  | Yes                | Enables Datadog APM and the Trace Agent(s). **Enabling Datadog APM is experimental and enables tracing via the [Datadog Java Trace Agent](https://docs.datadoghq.com/tracing/setup/java/) tracing functionality.** |

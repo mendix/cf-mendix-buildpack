@@ -14,7 +14,7 @@ try:
 except ImportError:
     logger.critical(
         "Failed to import httplib2. This module is needed by "
-        "m2ee. Please povide it on the python library path"
+        "m2ee. Please provide it on the python library path"
     )
     raise
 

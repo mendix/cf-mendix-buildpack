@@ -25,7 +25,7 @@ try:
 except ImportError:
     logger.critical(
         "Failed to import httplib2. This module is needed by "
-        "m2ee. Please povide it on the python library path"
+        "m2ee. Please provide it on the python library path"
     )
     raise
 
@@ -45,7 +45,7 @@ def unpack(config, mda_name):
         (stdout, stderr) = proc.communicate()
 
         if proc.returncode != 0:
-            logger.error("An error occured while testing archive " "consistency:")
+            logger.error("An error occurred while testing archive " "consistency:")
             logger.error("stdout: %s" % stdout)
             logger.error("stderr: %s" % stderr)
             return False
@@ -58,7 +58,7 @@ def unpack(config, mda_name):
         if ose.errno == errno.ENOENT:
             logger.error("The unzip program could not be found: %s" % ose.strerror)
         else:
-            logger.error("An error occured while executing unzip: %s" % ose)
+            logger.error("An error occurred while executing unzip: %s" % ose)
         return False
 
     logger.debug("Removing everything in model/ and web/ locations...")
@@ -75,7 +75,7 @@ def unpack(config, mda_name):
     (stdout, stderr) = proc.communicate()
 
     if proc.returncode != 0:
-        logger.error("An error occured while extracting archive:")
+        logger.error("An error occurred while extracting archive:")
         logger.error("stdout: %s" % stdout)
         logger.error("stderr: %s" % stderr)
         return False

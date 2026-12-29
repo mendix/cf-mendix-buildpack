@@ -62,7 +62,7 @@ class TestDynatrace(TestCase):
                 "https://a-domain.nl/e/MANAGED_TENANT_ID/api/v2/metrics/ingest",
             ),
             (
-                # managed, only enpoint has slash
+                # managed, only endpoint has slash
                 "https://a-domain.nl/e/MANAGED_TENANT_ID",
                 "/api/v2/metrics/ingest",
                 "https://a-domain.nl/e/MANAGED_TENANT_ID/api/v2/metrics/ingest",

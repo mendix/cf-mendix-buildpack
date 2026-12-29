@@ -42,7 +42,7 @@ class M2EELogFilter(logging.Filter):
 
 consolelogformatter = logging.Formatter("%(levelname)s: %(message)s")
 
-# log everything below ERROR to to stdout
+# log everything below ERROR to stdout
 stdoutlog = logging.StreamHandler(sys.stdout)
 stdoutlog.setFormatter(consolelogformatter)
 stdoutfilter = M2EELogFilter(logging.ERROR, False)

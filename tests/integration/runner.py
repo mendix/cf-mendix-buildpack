@@ -574,7 +574,7 @@ def _parse_env_options(env_options):
 @click.option(
     "-p",
     "--password",
-    help="Sets the adminstrator password for the application.",
+    help="Sets the administrator password for the application.",
 )
 @click.option(
     "-e",

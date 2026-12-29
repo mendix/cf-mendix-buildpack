@@ -338,7 +338,7 @@ class M2EEConfig:
                     "Option %s in configuration section m2ee is not "
                     "defined!" % option
                 )
-        # check some locations for existance and permissions
+        # check some locations for existence and permissions
         basepath = self._conf["m2ee"]["app_base"]
         if not os.path.exists(basepath):
             logger.critical("Application base directory %s does not exist!" % basepath)
@@ -909,7 +909,7 @@ class M2EEConfig:
             conn.close()
         except sqlite3.Error as e:
             logger.error(
-                "An error occured while trying to read mendix "
+                "An error occurred while trying to read mendix "
                 "version number from model.mdp: %s" % e
             )
             return None

@@ -68,7 +68,7 @@ def restoredb(config, dump_name):
     (stdout, stderr) = proc.communicate()
 
     if stderr != "":
-        logger.error("An error occured while calling pg_restore: %s " % stderr)
+        logger.error("An error occurred while calling pg_restore: %s " % stderr)
         return False
 
     return True
@@ -105,7 +105,7 @@ def emptydb(config):
     (stdout, stderr) = proc1.communicate()
 
     if stderr != "":
-        logger.error("An error occured while calling psql: %s" % stderr)
+        logger.error("An error occurred while calling psql: %s" % stderr)
         return False
 
     stdin = stdout
@@ -121,7 +121,7 @@ def emptydb(config):
     (stdout, stderr) = proc2.communicate(stdin)
 
     if stderr != "":
-        logger.error("An error occured while calling psql: %s" % stderr)
+        logger.error("An error occurred while calling psql: %s" % stderr)
         return False
 
     logger.info("Removing all sequences...")
@@ -143,7 +143,7 @@ def emptydb(config):
     (stdout, stderr) = proc1.communicate()
 
     if stderr != "":
-        logger.error("An error occured while calling psql: %s" % stderr)
+        logger.error("An error occurred while calling psql: %s" % stderr)
         return False
 
     stdin = stdout
@@ -159,7 +159,7 @@ def emptydb(config):
     (stdout, stderr) = proc2.communicate(stdin)
 
     if stderr != "":
-        logger.error("An error occured while calling psql: %s" % stderr)
+        logger.error("An error occurred while calling psql: %s" % stderr)
         return False
 
     return True

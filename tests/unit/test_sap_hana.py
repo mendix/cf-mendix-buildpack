@@ -47,7 +47,7 @@ class TestCaseSapHanaDryRun(TestCase):
 }
     """  # noqa
 
-    # the followin VCAP has an url tthat contains a / after the host ip:port
+    # the following VCAP has an url that contains a / after the host ip:port
     sap_hana_vcap_example_with_slash = """
 {
     "hana": [
