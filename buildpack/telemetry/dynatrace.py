@@ -54,7 +54,7 @@ def stage(buildpack_dir, root_dir, cache_path):
                 cache_dir=cache_path,  # CACHE_DIR,
                 unpack=True,
                 overrides={
-                    # need to us rstrip because otherwise the download link
+                    # need to use rstrip because otherwise the download link
                     # formed with double slashes and it doesn't work
                     "url": os.environ.get("DT_SAAS_URL").rstrip("/"),
                     "environment": os.environ.get("DT_TENANT"),

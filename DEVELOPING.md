@@ -82,7 +82,7 @@ We have split up tests into unit tests, which do not need to fully start a Mendi
 
 ## Running Tests
 
-To run all the tests locally you need to do is to go to the root folder and run the following command:
+To run all the tests locally you need to go to the root folder and run the following command:
 
 ```shell
 make test

@@ -57,7 +57,7 @@ class LogFilterThread(threading.Thread):
         except Exception:
             logging.warning(
                 "MENDIX LOGGING: Logging pipeline failed completely. To "
-                "restore log availibility, restart your application.",
+                "restore log availability, restart your application.",
                 exc_info=True,
             )
 

@@ -105,7 +105,7 @@ class TestGuessJavaVersion(TestCase):
     def test_guess_mendix_5_java_8_with_missing_java_version(self):
         """For some Mendix 5 versions, Java version is not exposed, so
         you are supposed to infer the Java information from some exposed
-        memoery statistics.
+        memory statistics.
 
         This code is deprecated, but I am including unit tests against the
         theoretical implementation to be on the safe side.

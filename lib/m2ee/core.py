@@ -187,7 +187,7 @@ class M2EE:
             if stopped:
                 logger.info("The JVM process has been destroyed.")
                 return True
-            logger.error("Stopping the application process failed thorougly.")
+            logger.error("Stopping the application process failed thoroughly.")
             return False
         else:
             self.runner.cleanup_pid()

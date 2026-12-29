@@ -224,7 +224,7 @@ def _set_up_dd_java_agent(m2ee, model_version, runtime_version, jmx_config_files
         ],
     )
 
-    # Expllicitly set tracing flag
+    # Explicitly set tracing flag
     util.upsert_javaopts(
         m2ee, f"-Ddd.trace.enabled={str(bool(_is_tracing_enabled())).lower()}"
     )
